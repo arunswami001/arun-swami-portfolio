@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import {
   isEmailConfigured,
   isLinkedInConfigured,
@@ -49,7 +49,7 @@ export function Contact({ onNotify }: ContactProps) {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-5">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="p-6 rounded-xl border border-white/10 bg-zinc-900/40 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5 text-emerald-400 mb-2">
@@ -101,6 +101,23 @@ export function Contact({ onNotify }: ContactProps) {
               Email Action Disabled
             </button>
           )}
+        </div>
+
+        <div className="p-6 rounded-xl border border-white/10 bg-zinc-900/40 flex flex-col justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2.5 text-emerald-400 mb-2">
+              <Phone className="w-5 h-5" />
+              <span className="text-sm font-semibold text-white">Phone</span>
+            </div>
+            <p className="text-xs font-mono text-zinc-300">{PORTFOLIO_CONFIG.phoneDisplay}</p>
+          </div>
+          <a
+            href={PORTFOLIO_CONFIG.phoneHref}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition-colors w-fit focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          >
+            Call Now
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </div>
 
         <div className="p-6 rounded-xl border border-white/10 bg-zinc-900/40 flex flex-col justify-between gap-4">

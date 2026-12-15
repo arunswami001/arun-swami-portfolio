@@ -6,6 +6,8 @@ export const PORTFOLIO_CONFIG = {
   githubUsername: 'arunswami001',
   linkedinUrl: 'https://www.linkedin.com/in/arunswami001/',
   email: 'swamiarun145@gmail.com',
+  phoneDisplay: '+91 93071 25110',
+  phoneHref: 'tel:+919307125110',
   resumePdfPath: '/resume/Arun_Swami_QA_Engineer_Resume.pdf',
   resumeFileName: 'Arun_Swami_QA_Engineer_Resume.pdf',
 } as const;
