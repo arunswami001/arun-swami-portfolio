@@ -1,5 +1,6 @@
 import { CheckCircle2, ExternalLink, FolderGit2, Github, Layers } from 'lucide-react';
 import { PROJECTS, type GitHubRepo, type ProjectItem } from '../data/portfolioData';
+import { useReveal } from '../hooks/useReveal';
 
 interface ProjectsProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -7,14 +8,22 @@ interface ProjectsProps {
 }
 
 export function Projects({ onSelectProject, verifiedRecruitFlowRepo }: ProjectsProps) {
+  const { ref, visible } = useReveal();
+
   return (
-    <section id="projects" className="py-16 border-t border-white/10 scroll-mt-20">
+    <section
+      id="projects"
+      ref={ref}
+      className={`py-16 border-t border-white/10 scroll-mt-24 transition-all duration-700 ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+      }`}
+    >
       <div className="space-y-3 mb-10">
         <span className="text-xs font-mono uppercase tracking-widest text-emerald-400">
           04 / Featured Projects
         </span>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-          Engineering &amp; Automation Projects
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+          Engineering &amp; Automation Case Studies
         </h2>
       </div>
 
@@ -29,23 +38,25 @@ export function Projects({ onSelectProject, verifiedRecruitFlowRepo }: ProjectsP
           return (
             <div
               key={project.id}
-              className={`p-6 sm:p-7 rounded-xl border transition-all flex flex-col justify-between ${
+              className={`p-6 sm:p-8 rounded-2xl border transition-all flex flex-col justify-between ${
                 project.featured
-                  ? 'lg:col-span-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/[0.06] via-zinc-900/60 to-zinc-900/80 hover:border-emerald-500/50'
-                  : 'border-white/10 bg-zinc-900/40 hover:border-white/20'
+                  ? 'lg:col-span-2 border-emerald-500/35 bg-gradient-to-br from-[#111827]/95 via-[#0B1020] to-emerald-950/20 hover:border-emerald-400/60 shadow-2xl'
+                  : 'border-white/10 bg-[#111827]/70 hover:border-cyan-400/40'
               }`}
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="p-2 rounded-lg bg-white/5 border border-white/10 shrink-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2.5 rounded-xl bg-[#080B12] border border-white/10 shrink-0">
                       <FolderGit2 className="w-5 h-5 text-emerald-400" />
                     </div>
                     <div className="min-w-0">
                       <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 block">
                         {project.category}
                       </span>
-                      <h3 className="text-xl font-bold text-white">{project.title}</h3>
+                      <h3 className="text-xl sm:text-2xl font-bold text-slate-50">
+                        {project.title}
+                      </h3>
                     </div>
                   </div>
 
@@ -54,7 +65,7 @@ export function Projects({ onSelectProject, verifiedRecruitFlowRepo }: ProjectsP
                       href={linkUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 text-zinc-200 border border-white/10 hover:bg-white/10 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono bg-[#080B12] text-slate-200 border border-white/15 hover:border-emerald-400/50 hover:text-emerald-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                     >
                       <Github className="w-3.5 h-3.5" />
                       {linkLabel}
@@ -63,19 +74,49 @@ export function Projects({ onSelectProject, verifiedRecruitFlowRepo }: ProjectsP
                   )}
                 </div>
 
-                <p className="text-sm font-medium text-zinc-200 mb-2">{project.subtitle}</p>
-                <p className="text-sm text-zinc-400 leading-relaxed mb-4">{project.description}</p>
+                <p className="text-sm font-medium text-cyan-300 mb-2">{project.subtitle}</p>
+                <p className="text-sm text-slate-300 leading-relaxed mb-5">{project.description}</p>
 
-                {project.problemSolved && (
-                  <div className="p-3.5 rounded-lg bg-white/[0.03] border border-white/10 mb-4 text-xs sm:text-sm text-zinc-300">
-                    <span className="text-emerald-400 font-semibold">Problem Solved: </span>
-                    {project.problemSolved}
+                {/* Flagship RecruitFlow Architecture Preview */}
+                {project.featured && project.architecture && (
+                  <div className="mb-5 p-4 rounded-xl bg-[#080B12]/80 border border-white/10">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block mb-3">
+                      System Architecture &amp; Workflow Pipeline
+                    </span>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                      {project.architecture.map((layer, idx) => (
+                        <div
+                          key={layer}
+                          className="p-3 rounded-lg bg-[#111827]/80 border border-emerald-500/20 text-xs text-slate-200 font-mono"
+                        >
+                          <span className="text-emerald-400 block text-[10px] mb-1">
+                            0{idx + 1} / LAYER
+                          </span>
+                          {layer}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
 
+                <div className="grid sm:grid-cols-2 gap-3 mb-5">
+                  <div className="p-3.5 rounded-xl bg-[#080B12]/70 border border-white/10 text-xs">
+                    <span className="text-emerald-400 font-mono uppercase block mb-1">
+                      Problem Solved
+                    </span>
+                    <p className="text-slate-300 leading-relaxed">{project.problemSolved}</p>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-[#080B12]/70 border border-white/10 text-xs">
+                    <span className="text-cyan-400 font-mono uppercase block mb-1">
+                      Contribution &amp; Impact
+                    </span>
+                    <p className="text-slate-300 leading-relaxed">{project.measurableResult}</p>
+                  </div>
+                </div>
+
                 <ul className="space-y-2 mb-5">
                   {project.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-sm text-zinc-300">
+                    <li key={h} className="flex items-start gap-2 text-sm text-slate-300">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                       <span>{h}</span>
                     </li>
@@ -88,7 +129,7 @@ export function Projects({ onSelectProject, verifiedRecruitFlowRepo }: ProjectsP
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="px-2.5 py-1 rounded text-[11px] font-mono bg-white/[0.04] text-zinc-300 border border-white/10"
+                      className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#080B12]/80 text-slate-300 border border-white/10"
                     >
                       {t}
                     </span>
@@ -99,10 +140,10 @@ export function Projects({ onSelectProject, verifiedRecruitFlowRepo }: ProjectsP
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                   >
                     <Layers className="w-3.5 h-3.5" />
-                    Inspect Full Project Details
+                    Inspect Full Case Study
                   </button>
                 )}
               </div>

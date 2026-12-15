@@ -7,7 +7,9 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Experience } from './components/Experience';
+import { QATestingDashboard } from './components/QATestingDashboard';
 import { Projects } from './components/Projects';
+import { RecruitFlowCaseStudy } from './components/RecruitFlowCaseStudy';
 import { Achievements } from './components/Achievements';
 import { Education } from './components/Education';
 import { GitHubActivity } from './components/GitHubActivity';
@@ -35,8 +37,8 @@ export default function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 120;
-      const sections = ['hero', ...NAV_ITEMS.map((item) => item.id)];
+      const scrollPos = window.scrollY + 140;
+      const sections = [...NAV_ITEMS.map((item) => item.id)];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && el.offsetTop <= scrollPos) {
@@ -92,20 +94,22 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+    <div className="min-h-screen bg-[#080B12] text-slate-50 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-500 focus:text-zinc-950 focus:font-semibold focus:text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-500 focus:text-slate-950 focus:font-semibold focus:text-sm"
       >
         Skip to main content
       </a>
 
+      {/* Futuristic Ambient Grid & Lighting */}
       <div
-        className="fixed inset-0 pointer-events-none z-0"
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-0 animate-ambient"
         style={{
           backgroundImage:
-            'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.12), transparent), linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px)',
-          backgroundSize: '100% 100%, 48px 48px, 48px 48px',
+            'radial-gradient(ellipse 75% 45% at 50% -10%, rgba(16, 185, 129, 0.14), transparent), radial-gradient(ellipse 50% 35% at 85% 20%, rgba(34, 211, 238, 0.08), transparent), linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 100% 100%, 52px 52px, 52px 52px',
         }}
       />
 
@@ -113,7 +117,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-zinc-900/95 border border-emerald-500/40 text-zinc-100 px-4 py-3 rounded-lg shadow-2xl backdrop-blur-md text-sm max-w-sm"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-[#0B1020]/95 border border-emerald-500/40 text-slate-100 px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md text-sm max-w-sm"
         >
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
@@ -135,6 +139,8 @@ export default function App() {
           onSelectProject={setSelectedProject}
           verifiedRecruitFlowRepo={verifiedRecruitFlowRepo}
         />
+        <RecruitFlowCaseStudy />
+        <QATestingDashboard />
         <Achievements />
         <Education />
         <GitHubActivity onReposLoaded={setGithubRepos} />
